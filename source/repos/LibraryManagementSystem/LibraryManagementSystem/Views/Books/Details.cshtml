@@ -1,0 +1,51 @@
+@model LibraryManagementSystem.Models.Book
+
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<h1><i class="bi bi-eye"></i> @ViewData["Title"]</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Title)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Title)</dd>
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Author)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Author)</dd>
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ISBN)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.ISBN)</dd>
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Category)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Category)</dd>
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Quantity)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Quantity)</dd>
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.AvailableCopies)</dt>
+                    <dd class="col-sm-9">
+                        <span class="badge @(Model.AvailableCopies > 0 ? "bg-success" : "bg-danger")">
+                            @Html.DisplayFor(model => model.AvailableCopies)
+                        </span>
+                    </dd>
+                </dl>
+                <div>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@Model.BookId" class="btn btn-warning">
+                            <i class="bi bi-pencil"></i> Edit
+                        </a>
+                    }
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Back to List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

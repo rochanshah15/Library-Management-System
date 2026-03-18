@@ -1,0 +1,129 @@
+@model LibraryManagementSystem.Models.Book
+
+@{
+    ViewData["Title"] = ViewData["Title"]?.ToString() ?? "Add Book";
+    bool isEdit = ViewData["IsEdit"]?.ToString() == "True";
+}
+
+<!-- Page Header -->
+<div class="page-header mb-4">
+    <h1 class="page-title">
+        <i class="bi bi-plus-circle"></i> @ViewData["Title"]
+    </h1>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Book Information</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="@(isEdit ? "Edit" : "Create")" method="post">
+                    @if (isEdit)
+                    {
+                        <input type="hidden" asp-for="BookId" />
+                    }
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <!-- Title -->
+                    <div class="form-group">
+                        <label asp-for="Title" class="form-label"></label>
+                        <input asp-for="Title" class="form-control" placeholder="Enter book title">
+                        <span asp-validation-for="Title" class="invalid-feedback"></span>
+                    </div>
+
+                    <!-- Author -->
+                    <div class="form-group">
+                        <label asp-for="Author" class="form-label"></label>
+                        <input asp-for="Author" class="form-control" placeholder="Enter author name">
+                        <span asp-validation-for="Author" class="invalid-feedback"></span>
+                    </div>
+
+                    <!-- ISBN -->
+                    <div class="form-group">
+                        <label asp-for="ISBN" class="form-label"></label>
+                        <input asp-for="ISBN" class="form-control" placeholder="Enter ISBN (optional)">
+                        <small class="text-muted">ISBN-10 or ISBN-13 format</small>
+                        <span asp-validation-for="ISBN" class="invalid-feedback"></span>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label asp-for="Category" class="form-label"></label>
+                        <input asp-for="Category" class="form-control" placeholder="e.g., Fiction, Science, History">
+                        <span asp-validation-for="Category" class="invalid-feedback"></span>
+                    </div>
+
+                    <!-- Quantity Row -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Quantity" class="form-label"></label>
+                                <input asp-for="Quantity" type="number" class="form-control" min="0" max="1000">
+                                <small class="text-muted">Total copies available</small>
+                                <span asp-validation-for="Quantity" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="AvailableCopies" class="form-label"></label>
+                                <input asp-for="AvailableCopies" type="number" class="form-control" min="0" max="1000">
+                                <small class="text-muted">Currently available for issue</small>
+                                <span asp-validation-for="AvailableCopies" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Save Book
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Info -->
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info mb-3">
+                    <strong>Guidelines:</strong>
+                    <ul class="mb-0 mt-2">
+                        <li>Title and Author are required</li>
+                        <li>Quantity must be between 0 and 1000</li>
+                        <li>Available copies cannot exceed total quantity</li>
+                        <li>ISBN is optional but recommended</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .page-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #111827;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+</style>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

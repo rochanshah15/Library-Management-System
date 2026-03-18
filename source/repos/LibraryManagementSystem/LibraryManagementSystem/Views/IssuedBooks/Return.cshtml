@@ -1,0 +1,206 @@
+@model LibraryManagementSystem.Models.IssuedBook
+
+@{
+    ViewData["Title"] = "Return Book";
+}
+
+<!-- Page Header -->
+<div class="page-header mb-4">
+    <h1 class="page-title">
+        <i class="bi bi-arrow-return-left"></i> @ViewData["Title"]
+    </h1>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <!-- Book Issue Details Card -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Book Issue Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="info-item">
+                            <label class="info-label">Book Title</label>
+                            <div class="info-value">@Model.Book?.Title</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-item">
+                            <label class="info-label">Author</label>
+                            <div class="info-value">@Model.Book?.Author</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-item">
+                            <label class="info-label">Student Name</label>
+                            <div class="info-value">@Model.UserName</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-item">
+                            <label class="info-label">Issue Date</label>
+                            <div class="info-value">@Model.IssueDate.ToShortDateString()</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-item">
+                            <label class="info-label">Due Date</label>
+                            <div class="info-value">@Model.DueDate.ToShortDateString()</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-item">
+                            <label class="info-label">Days Issued</label>
+                            <div class="info-value">@((DateTime.Now - Model.IssueDate).Days) days</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Return Date Form -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Return Information</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Return" method="post">
+                    <input type="hidden" asp-for="IssueId" />
+
+                    <div class="form-group">
+                        <label for="returnDate" class="form-label">Return Date *</label>
+                        <input type="date" name="returnDate" id="returnDate" 
+                               class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" required>
+                        <small class="text-muted">Date when the book is being returned</small>
+                    </div>
+
+                    <!-- Fine Calculation Display -->
+                    <div class="mt-4">
+                        <div id="fineAlert" class="alert alert-info d-none">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-info-circle-fill"></i>
+                                <div>
+                                    <strong>Fine Calculation:</strong>
+                                    <p id="fineMessage" class="mb-0 mt-2"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Confirm Return
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fine Calculation Guide -->
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-calculator"></i> Fine Policy</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <strong>Fine Rate:</strong><br>
+                    &#8377;10 per day after due date
+                </div>
+
+                @{
+                    var daysLate = (DateTime.Now - Model.DueDate).Days;
+                }
+
+                @if (daysLate > 0)
+                {
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <strong>Days Overdue:</strong> @daysLate days<br>
+                        <strong>Estimated Fine:</strong> &#8377;@(daysLate * 10)
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-success">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <strong>Status:</strong> Book is being returned on time<br>
+                        <strong>Fine:</strong> &#8377;0 (No charge)
+                    </div>
+                }
+
+                <div class="alert alert-info">
+                    <strong>Note:</strong> Final fine will be calculated when the book is officially returned.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .page-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #111827;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .info-item {
+        padding: 15px;
+        background: #F9FAFB;
+        border-radius: 8px;
+        border-left: 3px solid #4F46E5;
+    }
+
+    .info-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: #6B7280;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+    }
+
+    .info-value {
+        font-size: 16px;
+        font-weight: 600;
+        color: #111827;
+    }
+</style>
+
+<script>
+    document.getElementById('returnDate').addEventListener('change', function () {
+        const returnDate = new Date(this.value);
+        const dueDate = new Date('@Model.DueDate.ToString("yyyy-MM-dd")');
+        
+        const timeDiff = returnDate - dueDate;
+        const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+        
+        const fineAlert = document.getElementById('fineAlert');
+        const fineMessage = document.getElementById('fineMessage');
+        
+        if (daysDiff > 0) {
+            const fine = daysDiff * 10;
+            fineMessage.innerHTML = `This book is <strong>${daysDiff} day(s) late</strong>. Fine will be charged: <strong>&#8377;${fine}</strong>`;
+            fineAlert.classList.remove('d-none', 'alert-info');
+            fineAlert.classList.add('alert-danger');
+        } else {
+            fineMessage.innerHTML = `Book is being returned <strong>${Math.abs(daysDiff)} day(s) early</strong>. No fine will be charged.`;
+            fineAlert.classList.remove('d-none', 'alert-danger');
+            fineAlert.classList.add('alert-success');
+        }
+    });
+
+    // Trigger on page load
+    document.getElementById('returnDate').dispatchEvent(new Event('change'));
+</script>

@@ -1,0 +1,117 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="jumbotron text-center bg-light p-5 rounded-3 mb-4">
+    <h1 class="display-4"><i class="bi bi-book"></i> Library Management System</h1>
+    <p class="lead">Welcome to our College Library Management System</p>
+    <hr class="my-4">
+    <p>Manage books, categories, and book issuance efficiently.</p>
+    @if (!User.Identity?.IsAuthenticated == true)
+    {
+        <p class="lead">
+            <a class="btn btn-primary btn-lg" asp-area="Identity" asp-page="/Account/Login" role="button">
+                <i class="bi bi-box-arrow-in-right"></i> Login to Get Started
+            </a>
+        </p>
+    }
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card shadow h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-book-half display-3 text-primary"></i>
+                <h3 class="card-title mt-3">Books</h3>
+                <p class="card-text">Browse and manage the complete collection of books in the library.</p>
+                <a asp-controller="Books" asp-action="Index" class="btn btn-outline-primary">
+                    View Books <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="col-md-4">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-bookmark display-3 text-success"></i>
+                    <h3 class="card-title mt-3">Categories</h3>
+                    <p class="card-text">Organize books by creating and managing categories.</p>
+                    <a asp-controller="Categories" asp-action="Index" class="btn btn-outline-success">
+                        Manage Categories <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="col-md-4">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-card-checklist display-3 text-warning"></i>
+                    <h3 class="card-title mt-3">Issued Books</h3>
+                    <p class="card-text">Track and manage book issuance and returns.</p>
+                    <a asp-controller="IssuedBooks" asp-action="Index" class="btn btn-outline-warning">
+                        View Issued Books <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-12">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-info-circle"></i> System Features</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5><i class="bi bi-check-circle text-success"></i> Admin Features</h5>
+                        <ul>
+                            <li>Manage Books (Add, Edit, Delete)</li>
+                            <li>Manage Categories</li>
+                            <li>View All Issued Books</li>
+                            <li>Complete System Control</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5><i class="bi bi-check-circle text-success"></i> Librarian Features</h5>
+                        <ul>
+                            <li>Issue Books to Students</li>
+                            <li>Process Book Returns</li>
+                            <li>Calculate Fines (₹10/day)</li>
+                            <li>Track Book Availability</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <h5><i class="bi bi-check-circle text-success"></i> Student Features</h5>
+                        <ul>
+                            <li>View Available Books</li>
+                            <li>Check Own Issued Books</li>
+                            <li>View Due Dates</li>
+                            <li>Check Fine Status</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5><i class="bi bi-check-circle text-success"></i> System Rules</h5>
+                        <ul>
+                            <li>Fine: ₹10 per day after due date</li>
+                            <li>Default Issue Period: 14 days</li>
+                            <li>Real-time Book Availability</li>
+                            <li>Secure Role-Based Access</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,102 @@
+@model IEnumerable<LibraryManagementSystem.Models.Category>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<!-- Page Header -->
+<div class="page-header mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="page-title">
+                <i class="bi bi-bookmark"></i> Book Categories
+            </h1>
+            <p class="page-subtitle">Manage library book categories.</p>
+        </div>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Add Category
+            </a>
+        }
+    </div>
+</div>
+
+<!-- Categories Grid -->
+<div class="row mb-4">
+    @foreach (var item in Model)
+    {
+        <div class="col-sm-6 col-lg-4 mb-4">
+            <div class="card h-100 category-card">
+                <div class="card-body text-center">
+                    <div class="category-icon mb-3">
+                        <i class="bi bi-bookmark-fill"></i>
+                    </div>
+                    <h5 class="card-title">@Html.DisplayFor(modelItem => item.Name)</h5>
+                    <p class="card-text text-muted">Category ID: @item.CategoryId</p>
+                </div>
+                <div class="card-footer bg-light border-top">
+                    <div class="d-flex gap-2 justify-content-center">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@item.CategoryId" 
+                               class="btn btn-sm btn-warning">
+                                <i class="bi bi-pencil"></i> Edit
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.CategoryId" 
+                               class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">
+                                <i class="bi bi-trash"></i> Delete
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> No categories found. Create your first category!
+    </div>
+}
+
+<style>
+    .page-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #111827;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .page-subtitle {
+        font-size: 14px;
+        color: #6B7280;
+        margin: 8px 0 0 0;
+    }
+
+    .category-card {
+        transition: all 0.3s ease;
+        border: 1px solid #E5E7EB;
+    }
+
+    .category-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .category-icon {
+        font-size: 48px;
+        color: #4F46E5;
+    }
+
+    .card-title {
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 8px;
+    }
+</style>

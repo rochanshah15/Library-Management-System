@@ -1,0 +1,61 @@
+@model LibraryManagementSystem.Models.IssuedBook
+
+@{
+    ViewData["Title"] = "Delete Issued Book Record";
+}
+
+<h1><i class="bi bi-trash"></i> @ViewData["Title"]</h1>
+
+<div class="alert alert-danger">
+    <h4>Are you sure you want to delete this issued book record?</h4>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Book Title:</dt>
+                    <dd class="col-sm-8">@Model.Book?.Title</dd>
+
+                    <dt class="col-sm-4">User Name:</dt>
+                    <dd class="col-sm-8">@Model.UserName</dd>
+
+                    <dt class="col-sm-4">Issue Date:</dt>
+                    <dd class="col-sm-8">@Model.IssueDate.ToShortDateString()</dd>
+
+                    <dt class="col-sm-4">Due Date:</dt>
+                    <dd class="col-sm-8">@Model.DueDate.ToShortDateString()</dd>
+
+                    <dt class="col-sm-4">Return Date:</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.ReturnDate.HasValue)
+                        {
+                            @Model.ReturnDate.Value.ToShortDateString()
+                        }
+                        else
+                        {
+                            <span class="text-muted">Not returned yet</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-4">Fine:</dt>
+                    <dd class="col-sm-8">?@Model.Fine</dd>
+
+                    <dt class="col-sm-4">Status:</dt>
+                    <dd class="col-sm-8">@Model.Status</dd>
+                </dl>
+                
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="IssueId" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Delete
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Back to List
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

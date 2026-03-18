@@ -1,0 +1,9 @@
+@model LibraryManagementSystem.Models.Book
+
+@{
+    ViewData["Title"] = "Edit Book";
+    ViewData["IsEdit"] = true;
+}
+
+<!-- Include Create form styling -->
+@await Html.PartialAsync("Create")
